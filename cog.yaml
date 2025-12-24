@@ -1,0 +1,26 @@
+# Configuration for Cog - Replicate's containerization tool
+# https://github.com/replicate/cog
+
+build:
+  gpu: true
+  cuda: "12.1"
+  python_version: "3.11"
+
+  system_packages:
+    - "ffmpeg"
+    - "libsndfile1"
+
+  python_packages:
+    - "torch==2.4.0"
+    - "torchaudio==2.4.0"
+    - "transformers>=4.52.0"
+    - "accelerate>=1.2.0"
+    - "soundfile>=0.12.1"
+    - "librosa>=0.10.0"
+    - "huggingface_hub>=0.27.0"
+
+  run:
+    # Pre-download the model during build for faster cold starts
+    - "python -c \"from huggingface_hub import snapshot_download; snapshot_download('nvidia/music-flamingo-hf')\""
+
+predict: "predict.py:Predictor"
